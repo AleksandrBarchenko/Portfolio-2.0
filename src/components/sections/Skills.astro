@@ -1,0 +1,67 @@
+---
+// Skills rows with orange dot separators (per Figma 05-IDO)
+// Row 1 starts with text, Row 2 & 3 start with a dot
+const rows: Array<{ startsWithDot: boolean; items: string[] }> = [
+  {
+    startsWithDot: false,
+    items: ["research", "product design", "leadership"],
+  },
+  {
+    startsWithDot: true,
+    items: ["design systems", "design strategy"],
+  },
+  {
+    startsWithDot: true,
+    items: ["user testing", "analytics", "prototyping"],
+  },
+];
+---
+
+<section
+  id="skills-section"
+  class="bg-[#F7F7EE] relative overflow-hidden"
+  style="height: 700px;"
+>
+  <!-- "I do:" label (Playfair Display/32, orange, x:343, y:120 per Figma) -->
+  <p
+    class="skills-label font-serif italic font-normal text-[#E96C42] absolute m-0"
+    style="font-size: 32px; line-height: 1.20; left: 343px; top: 120px;"
+  >
+    I do:
+  </p>
+
+  <!-- Skills grid (x:147, y:207.5, width:1164, column gap:40px per Figma) -->
+  <div
+    class="skills-grid absolute flex flex-col"
+    style="left: 147px; top: 207px; width: 1164px; gap: 40px;"
+  >
+    {
+      rows.map((row) => (
+        <div class="flex items-center flex-wrap" style="gap: 21px;">
+          {row.startsWithDot && (
+            <span
+              class="flex-shrink-0 rounded-full"
+              style="width: 8px; height: 8px; background-color: #E96C42;"
+              aria-hidden="true"
+            />
+          )}
+          {row.items.map((skill) => (
+            <>
+              <span
+                class="font-sans font-normal text-[#252525] whitespace-nowrap"
+                style="font-size: 64px; line-height: 1.275;"
+              >
+                {skill}
+              </span>
+              <span
+                class="flex-shrink-0 rounded-full"
+                style="width: 8px; height: 8px; background-color: #E96C42;"
+                aria-hidden="true"
+              />
+            </>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</section>

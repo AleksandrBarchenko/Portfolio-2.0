@@ -1,0 +1,99 @@
+---
+const navLinks = [
+  { label: "[ work ]", href: "#work" },
+  { label: "[ about ]", href: "#about" },
+  { label: "[ resume ]", href: "/resume.pdf", external: true },
+  { label: "[ contact ]", href: "#contact", accent: true },
+];
+---
+
+<header class="absolute top-0 left-0 right-0 z-50 px-[147px] py-5 flex items-center justify-between">
+  <!-- Logo -->
+  <a href="/" class="flex items-center gap-4 no-underline">
+    <span class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 bg-[#E96C42]">
+      <img
+        src="/images/avatar.png"
+        alt="a.barchenko avatar"
+        class="w-full h-full object-cover"
+        width="40"
+        height="40"
+        loading="eager"
+      />
+    </span>
+    <span
+      class="font-sans text-base font-medium leading-[1.30]"
+      style="color: #252525;"
+    >a.barchenko</span>
+  </a>
+
+  <!-- Desktop Nav -->
+  <nav class="hidden md:flex items-center gap-10" aria-label="Main navigation">
+    {navLinks.map((link) => (
+      <a
+        href={link.href}
+        class={`font-sans text-base font-medium leading-[1.30] no-underline transition-opacity hover:opacity-60 ${link.accent ? "text-[#E96C42]" : "text-[#252525]"}`}
+        {...link.external ? { target: "_blank", rel: "noopener noreferrer" } : {}}
+      >
+        {link.label}
+      </a>
+    ))}
+  </nav>
+
+  <!-- Mobile Menu Button -->
+  <button
+    id="mobile-menu-btn"
+    class="md:hidden flex flex-col gap-1.5 p-2"
+    aria-label="Toggle menu"
+    aria-expanded="false"
+  >
+    <span class="w-6 h-px bg-[#252525] block transition-transform" id="bar1"></span>
+    <span class="w-6 h-px bg-[#252525] block transition-opacity" id="bar2"></span>
+    <span class="w-6 h-px bg-[#252525] block transition-transform" id="bar3"></span>
+  </button>
+</header>
+
+<!-- Mobile Nav Overlay -->
+<div
+  id="mobile-nav"
+  class="fixed inset-0 z-40 bg-[#F7F7EE] flex flex-col items-center justify-center gap-10 translate-x-full transition-transform duration-300 md:hidden"
+  aria-hidden="true"
+>
+  {navLinks.map((link) => (
+    <a
+      href={link.href}
+      class={`font-sans text-2xl font-medium no-underline ${link.accent ? "text-[#E96C42]" : "text-[#252525]"}`}
+      onclick="closeMobileMenu()"
+    >
+      {link.label}
+    </a>
+  ))}
+</div>
+
+<script>
+  const btn = document.getElementById("mobile-menu-btn");
+  const nav = document.getElementById("mobile-nav");
+  const bar1 = document.getElementById("bar1");
+  const bar2 = document.getElementById("bar2");
+  const bar3 = document.getElementById("bar3");
+
+  let open = false;
+
+  function toggleMobileMenu() {
+    open = !open;
+    if (nav) {
+      nav.classList.toggle("translate-x-full", !open);
+      nav.setAttribute("aria-hidden", String(!open));
+    }
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+    if (bar1) bar1.style.transform = open ? "rotate(45deg) translate(3.5px, 3.5px)" : "";
+    if (bar2) bar2.style.opacity = open ? "0" : "1";
+    if (bar3) bar3.style.transform = open ? "rotate(-45deg) translate(3.5px, -3.5px)" : "";
+  }
+
+  (window as any).closeMobileMenu = function () {
+    open = true;
+    toggleMobileMenu();
+  };
+
+  if (btn) btn.addEventListener("click", toggleMobileMenu);
+</script>

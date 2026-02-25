@@ -1,0 +1,44 @@
+---
+// Gallery images with their Figma absolute positions (relative to 1440px wide section)
+// Visible range: 0–1440px. Some images intentionally overflow edges.
+const images = [
+  { src: "/images/gallery-5.png",  alt: "Portfolio work",    x: 136,   y: 199, w: 196, h: 199 }, // image 3
+  { src: "/images/gallery-6.png",  alt: "Portfolio work",    x: 530,   y: 82,  w: 196, h: 199 }, // image 6
+  { src: "/images/gallery-1.png",  alt: "Portfolio work",    x: 878,   y: 181, w: 249, h: 199 }, // image 9
+  { src: "/images/gallery-7.png",  alt: "Portfolio work",    x: 1260,  y: 115, w: 282, h: 199 }, // image 8
+  { src: "/images/gallery-4.png",  alt: "Portfolio work",    x: 411,   y: 360, w: 196, h: 199 }, // image 5
+  { src: "/images/gallery-3.png",  alt: "Portfolio work",    x: 1150,  y: 415, w: 196, h: 199 }, // image 7
+  { src: "/images/gallery-me.png", alt: "Working process",   x: -89,   y: 477, w: 265, h: 199 }, // me working (partially visible)
+  { src: "/images/gallery-2.png",  alt: "Portfolio work",    x: 714,   y: 476, w: 315, h: 199 }, // image 11
+];
+---
+
+<section
+  class="gallery-section relative overflow-hidden"
+  style="height: 700px; background-color: #E96C42;"
+>
+  <!-- Section title (x:637, y:299 per Figma) -->
+  <h2
+    class="font-sans font-normal text-white absolute pointer-events-none"
+    style="font-size: 64px; line-height: 1.275; left: 637px; top: 299px; width: 392px; margin: 0;"
+  >
+    Other works &amp; Life Gallery
+  </h2>
+
+  <!-- Images with exact Figma positions -->
+  {images.map((img) => (
+    <div
+      class="absolute overflow-hidden rounded-lg"
+      style={`left: ${img.x}px; top: ${img.y}px; width: ${img.w}px; height: ${img.h}px;`}
+    >
+      <img
+        src={img.src}
+        alt={img.alt}
+        class="w-full h-full object-cover"
+        width={img.w}
+        height={img.h}
+        loading="lazy"
+      />
+    </div>
+  ))}
+</section>
