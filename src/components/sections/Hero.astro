@@ -38,40 +38,26 @@ import Header from "../layout/Header.astro";
       Hi, I'm Alex — a digital product designer
     </p>
 
-    <!-- Headline: "Creating feelings / and making your" (68px light, y:48 in group) -->
+    <!-- Headline: 5 окремих текстових елементів -->
     <h1
       class="font-sans font-light text-[#252525] m-0 absolute"
       style="font-size: 68px; line-height: 1.20; top: 48px; left: 0; width: 656px;"
     >
-      Creating feelings<br />and making your
+      <!-- 1: Creating — без змін -->
+      <span id="hero-creating">Creating </span><!--
+      --><!-- 2: feelings — Playfair Display Italic 68px -->
+      <span
+        id="hero-feelings"
+        class="font-serif italic"
+      >feelings</span><span class="text-[#E96C42]">,</span><br />
+      <!-- 3: and making your — без змін -->
+      <span id="hero-and-making">and making your</span><br />
+      <!-- 4: business — підкреслений, готовий до hover -->
+      <span
+        id="hero-business"
+        class="underline decoration-[#252525] underline-offset-4"
+      >business</span> <!-- 5: growth — без змін -->
+      <span id="hero-growth">growth</span>
     </h1>
-
-    <!-- "growth" — inline with "business" label (y:208 in group, x:302 in group) -->
-    <span
-      class="hero-growth font-sans font-light text-[#252525] absolute"
-      style="font-size: 68px; line-height: 1.20; top: 208px; left: 302px;"
-    >
-      growth
-    </span>
-
-    <!-- Decorative comma (small SVG-like element, 12×20px per Figma, orange) -->
-    <span
-      class="absolute text-[#E96C42] select-none pointer-events-none font-sans font-light"
-      style="font-size: 68px; line-height: 1; top: 8px; left: 371px; opacity: 0.8;"
-      aria-hidden="true"
-    >,</span>
-  </div>
-
-  <!-- "business" label (x:637, y:510, separate frame per Figma) -->
-  <div
-    class="hero-label absolute"
-    style="left: 637px; top: 510px;"
-  >
-    <span
-      class="font-sans font-light text-[#252525]"
-      style="font-size: 68px; line-height: 1.20;"
-    >
-      business
-    </span>
   </div>
 </section>
